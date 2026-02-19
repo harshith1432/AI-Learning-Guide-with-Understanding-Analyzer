@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="analytics-header mb-4">
+    <h1>Your Learning <span class="gradient-text">Analytics</span></h1>
+    <p>Track your progress and understanding over time.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ user.total_points }}</div>
+        <div class="stat-label">Total Points</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ user.current_streak }} 🔥</div>
+        <div class="stat-label">Day Streak</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ history|length }}</div>
+        <div class="stat-label">Topics Covered</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ avg_score }}%</div>
+        <div class="stat-label">Avg. Understanding</div>
+    </div>
+</div>
+
+<h2 class="mb-3">Recent Activity</h2>
+<div class="history-list">
+    {% for item in history %}
+    <div class="history-item">
+        <div>
+            <h3>{{ item.topic }}</h3>
+            <p class="text-muted">{{ item.subject }} • {{ item.timestamp.strftime('%Y-%m-%d') }}</p>
+        </div>
+        <div class="text-right">
+            {% set score = item.understanding_score if item.understanding_score is not none else 0 %}
+            <span class="badge" style="
+                padding: 0.5rem 1rem; 
+                border-radius: 2rem; 
+                background: {{ 'rgba(34, 197, 94, 0.2)' if score > 70 else 'rgba(239, 68, 68, 0.2)' }};
+                color: {{ '#4ade80' if score > 70 else '#f87171' }};">
+                {{ score }}% Understanding
+            </span>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-center text-muted p-4">No learning history yet. Start a topic!</p>
+    {% endfor %}
+</div>
+{% endblock %}

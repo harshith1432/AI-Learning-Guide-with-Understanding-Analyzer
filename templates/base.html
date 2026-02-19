@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learning Guide</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+
+    <nav class="glass-nav">
+        <div class="logo">
+            <i class="fa-solid fa-brain"></i> AI Guide
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" class="nav-item"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="{{ url_for('dashboard') }}" class="nav-item"><i class="fa-solid fa-play"></i> Learn</a>
+            <a href="{{ url_for('analytics') }}" class="nav-item"><i class="fa-solid fa-chart-line"></i> Progress</a>
+            {% if session.get('user_id') %}
+            <a href="{{ url_for('logout') }}" class="nav-item"><i class="fa-solid fa-sign-out-alt"></i> Logout</a>
+            {% endif %}
+        </div>
+        <div class="user-profile">
+            <span class="streak"><i class="fa-solid fa-fire"></i> <span id="streak-count">{{ session.get('streak', 0)
+                    }}</span> Days</span>
+            <div class="avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
