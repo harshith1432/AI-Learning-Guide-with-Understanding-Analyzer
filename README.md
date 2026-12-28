@@ -1,5 +1,7 @@
 # AI Learning Guide with Understanding Analyzer
 
+[![CI](https://github.com/harshith1432/AI-Learning-Guide-with-Understanding-Analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/AI-Learning-Guide-with-Understanding-Analyzer/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 ![Project Banner](https://img.shields.io/badge/AI-Education-blue?style=for-the-badge) ![Python](https://img.shields.io/badge/Python-3.8%2B-green?style=for-the-badge) ![Flask](https://img.shields.io/badge/Flask-3.0-black?style=for-the-badge) ![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
 
 ## 📌 Overview
